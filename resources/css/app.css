@@ -1,0 +1,365 @@
+@import 'tailwindcss';
+
+/* Source untuk blade dan js biarin aja */
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../..//*.blade.php';
+@source '../..//*.js';
+
+@theme {
+    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif,
+        'Apple Color Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+}
+
+/* === BACKGROUND UTAMA === */
+body {
+    background: linear-gradient(135deg, white);
+    /* biru soft */
+    font-family: 'Inter', sans-serif;
+}
+
+/* === SIDEBAR === */
+.fi-sidebar {
+    background: #0E2A66 !important;
+    /* biru tua */
+    color: white !important;
+    border-right: none !important;
+    width: 250px ; /* ⬅ lebar sidebar */
+}
+
+/* Logo dan judul sidebar */
+.fi-sidebar-header {
+    color: #fff !important;
+    width: 490px;
+}
+
+/* Item menu di sidebar (default hitam) */
+.fi-sidebar-item a {
+    color: #000000 !important;
+    /* hitam */
+    border-radius: 8px;
+    padding: 10px 12px;
+    transition: all 0.2s ease-in-out;
+}
+
+/* Hover sidebar item */
+.fi-sidebar-item a:hover {
+    background: rgba(255, 255, 255, 0.15);
+    color: #101010 !important;
+    /* kuning keemasan */
+}
+
+/* Item aktif */
+.fi-sidebar-item-active a {
+    background: rgba(255, 255, 255, 0.25) !important;
+    color: #facc15 !important;
+}
+
+/* === HEADER (atas) === */
+.fi-topbar {
+    background: #1e40af !important;
+    /* biru navy */
+    color: rgb(15, 66, 149) !important;
+    border-bottom: none !important;
+}
+/* Balikin layout grid untuk form */
+.fi-fo-form {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 1rem !important; /* jarak antar kolom */
+}
+
+/* Kalau tetap 1 kolom, pastikan ini */
+.fi-fo-fieldset {
+    display: contents !important;
+}
+
+/* === CARD / BOX === */
+.fi-card {
+    background: white !important;
+    border-radius: 14px !important;
+    box-shadow: 0 4px 10px rgba(216, 208, 208, 0.08) !important;
+    padding: 16px;
+    border: none !important;
+}
+
+/* === CHART CONTAINER === */
+.fi-widgets-chart {
+    background: white !important;
+    border-radius: 14px;
+    padding: 16px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+}
+
+/* === TABEL === */
+.fi-table {
+    background: white !important;
+    border-radius: 12px !important;
+    overflow: hidden;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+}
+
+/* Header tabel */
+.fi-table th {
+    background: #1e3a8a !important;
+    color: white !important;
+    padding: 12px;
+}
+
+/* Baris tabel */
+.fi-table td {
+    padding: 12px;
+    border-bottom: 1px solid #0855e3;
+}
+
+/* === BUTTON === */
+button,
+.fi-btn {
+    border-radius: 8px !important;
+    font-weight: 600;
+    transition: all 0.2s;
+}
+
+/* Tombol utama */
+.fi-btn-primary {
+    background: #2563eb !important;
+    /* biru */
+    color: #ffffff !important;
+    /* putih */
+    border: none !important;
+}
+
+.fi-btn-primary:hover {
+    background: #568af1 !important;
+}
+
+/* Tombol outline / secondary (misalnya New Paket) */
+.fi-btn-outline,
+.fi-btn-secondary,
+.fi-btn-light {
+    background: #ffffff !important;
+    /* putih */
+    color: #1e40af !important;
+    /* biru navy biar terlihat */
+    border: 1px solid #1e40af !important;
+}
+
+.fi-btn-outline:hover {
+    background: #1e40af !important;
+    color: #ffffff !important;
+}
+
+/* === SCROLLBAR (biar cakep) === */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #e5e7eb;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #9ca3af;
+    border-radius: 8px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #6b7280;
+}
+
+/* Hover */
+.fi-btn-outline:hover,
+.fi-btn-action:hover {
+    background: #1e40af !important;
+    color: #ffffff !important;
+}
+/* Sidebar teks default (belum diklik) */
+.fi-sidebar-item .fi-sidebar-item-label {
+    color: #f6f4f4 !important; /* hitam */
+}
+
+/* Ganti background menu aktif / hover di sidebar */
+.fi-sidebar-nav .fi-sidebar-item-active,
+.fi-sidebar-nav .fi-sidebar-item-active:hover {
+    background-color: #2563eb !important; /* biru solid */
+    color: #ffffff !important; /* teks jadi putih */
+}
+
+/* Kalau ingin hover item juga biru */
+.fi-sidebar-nav .fi-sidebar-item:hover {
+    background-color: #2563eb33 !important; /* biru transparan */
+    color: #2563eb !important;
+}
+
+/* === GROUP LABEL SIDEBAR (contoh: "Manajemen Paket") === */
+.fi-sidebar-group-label {
+    color: #f7f1f1 !important;
+    /* hitam */
+    font-weight: 600 !important;
+}
+/* === TOMBOL NEW PAKET === */
+.fi-ac-action.fi-ac-btn-action,
+.fi-ac-action.fi-ac-btn-action .fi-btn-label {
+    background: #ffffff !important;
+    /* putih */
+    color: #1e40af !important;
+    /* biru navy biar jelas */
+}
+
+/* Hover effect */
+.fi-ac-action.fi-ac-btn-action:hover,
+.fi-ac-action.fi-ac-btn-action:hover .fi-btn-label {
+    background: #1e40af !important;
+    color: #ffffff !important;
+}
+.fi-sidebar-header .fi-brand,
+.fi-sidebar-header .fi-brand *,
+.fi-sidebar-header span,
+.fi-sidebar-header a {
+    color: #ffffff !important;   /* coba putih dulu */
+    font-weight: 700 !important;
+    font-size: 13px !important;
+    font-style: italic;
+}
+select {
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='black'%3E%3Cpath fill-rule='evenodd' d='M5.23 7.21a.75.75 0 011.06.02L10 10.94l3.71-3.71a.75.75 0 111.06 1.06l-4.24 4.24a.75.75 0 01-1.06 0L5.21 8.27a.75.75 0 01.02-1.06z' clip-rule='evenodd'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.5rem center;
+    padding-right: 2rem;
+}
+
+
+/* Background container */
+.login-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh; /* penuh layar */
+  padding: 1rem;
+  background: linear-gradient(135deg, #dbeafe, #f4f8f7);
+
+}/* Kiri (logo/nama instansi) */
+.fi-sidebar-header {
+  background: #0E2A66!important;
+}
+/* Topbar kanan (profile, notif, dll) */
+.fi-topbar,
+.fi-topbar > div,
+.fi-topbar nav {
+background: #3598db  !important;
+  color: white !important;
+}
+
+/* Supaya teks di topbar tetap putih */
+.fi-topbar * {
+  color: rgb(5, 5, 5) !important;
+}
+
+/* Header judul halaman (Dashboard, dll) */
+.fi-header {
+  background-color: transparent !important;
+  box-shadow: none !important;
+}
+
+/* Kalau mau tulisan judulnya putih */
+.fi-header .fi-header-heading {
+    color: rgb(8, 8, 8) !important;
+}/* 🌟 Custom Login Card Filament */
+.fi-simple-main {
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+  min-height: 100vh !important;
+  padding: 1rem !important;
+background: rgba(184, 203, 232, 0.6); /* biru transparan */
+
+}
+
+/* Override ukuran & tampilan card login */
+.fi-simple-main .fi-simple-card,
+.fi-simple-main .fi-simple-card.w-full.max-w-md {
+  background-color: rgba(255, 255, 255, 0.9) !important;
+  backdrop-filter: blur(10px) !important;
+  border-radius: 1rem !important;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2) !important;
+
+  /* ✅ ukuran */
+  width: 360px !important;        /* lebar card */
+  max-width: 360px !important;
+  height: auto !important;        /* tinggi fleksibel */
+  min-height: unset !important;   /* hapus tinggi bawaan */
+
+  /* ✅ spacing */
+  padding: 1.5rem !important;
+  margin: auto !important;
+}
+
+/* Judul login */
+.fi-simple-main .fi-simple-card h1,
+.fi-simple-main .fi-simple-card .fi-simple-header {
+  font-size: 1.25rem !important;
+  font-weight: 600 !important;
+  text-align: center !important;
+  margin-bottom: 1rem !important;
+  color: #1e293b !important;
+}
+
+/* Input form */
+.fi-simple-main .fi-simple-card input {
+  border-radius: 0.5rem !important;
+  border: 1px solid #cbd5e1 !important;
+  padding: 0.75rem 1rem !important;
+  font-size: 0.95rem !important;
+}
+
+/* Tombol login */
+.fi-simple-main .fi-simple-card button {
+  border-radius: 0.5rem !important;
+  padding: 0.75rem !important;
+  font-size: 1rem !important;
+  font-weight: 600 !important;
+  background: #2563eb !important;
+  color: #f9f8f8 !important;
+  transition: all 0.2s ease-in-out !important;
+}
+.fi-simple-main .fi-simple-card button:hover {
+  background: #1d4ed8 !important;
+}
+.fi-simple-main {
+    background: rgba(184, 203, 232, 0.6); /* biru transparan */
+    border-radius: 12px;
+    padding: 20px;
+    max-width: 400px; /* biar tidak terlalu lebar */
+    margin: auto;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+}
+/* Card login utama */
+.fi-simple-main {
+  width: 460px !important;     /* atur lebar */
+  max-width: 460px !important;
+  height: auto !important;     /* tinggi fleksibel */
+  min-height: unset !important;
+  margin: auto !important;
+  padding: 1.5rem !important;  /* jarak dalam */
+  border-radius: 1rem !important;
+  background: rgba(184, 203, 232, 0.6);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15) !important;
+}
+/* Geser hanya bagian input form supaya nempel ke sidebar */
+.fi-fo-component-ctn {
+    padding-left: 0 !important;  /* hapus jarak kiri form */
+}
+/* Biar header (judul Create Paket + breadcrumb) tetap seperti default */
+.fi-header {
+    padding-left: 1.5rem !important; /* atau sesuai bawaan, biasanya 24px */
+}
+/* Pastikan wrapper field ikut full */
+.fi-fo-component-ctn > .col-\[--col-span-default\] {
+    grid-column: 1 / -1 !important; /* tetap ambil 1 baris penuh */
+    max-width: 500px;              /* atur lebar maksimum form */
+    margin-left: 10px !important;  /* jarak dari sidebar */
+    padding-left: 0 !important;
+}
